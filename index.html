@@ -1,150 +1,475 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Vijay Anand | Product Manager</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vijay Anand | Product Leader - Travel & Aviation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky-blue: #0ea5e9;
+            --deep-slate: #020617;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--deep-slate);
+            color: #f8fafc;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Custom Animations */
+        @keyframes plane-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        .animate-plane { animation: plane-float 6s ease-in-out infinite; }
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      background: #f7f9fc;
-      color: #333;
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 40px 20px;
-    }
-    h1, h2 {
-      color: #1f2937;
-    }
-    .hero {
-      text-align: center;
-      padding: 60px 20px;
-    }
-    .hero h1 {
-      font-size: 36px;
-      margin-bottom: 10px;
-    }
-    .hero p {
-      font-size: 18px;
-      color: #555;
-    }
-    .section {
-      margin-top: 50px;
-    }
-    .card {
-      background: #fff;
-      padding: 20px;
-      margin-top: 15px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    .footer {
-      text-align: center;
-      margin-top: 60px;
-      font-size: 14px;
-      color: #777;
-    }
-    a {
-      color: #2563eb;
-      text-decoration: none;
-    }
-  </style>
+        @keyframes radar-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .radar-line {
+            transform-origin: center;
+            animation: radar-spin 6s linear infinite;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #38bdf8, #818cf8, #38bdf8);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-flow 8s linear infinite;
+        }
+
+        @keyframes gradient-flow {
+            to { background-position: 200% center; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        .boarding-pass-clip {
+            position: relative;
+        }
+        .boarding-pass-clip::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--sky-blue);
+            border-radius: 4px 0 0 4px;
+        }
+
+        #chat-container::-webkit-scrollbar { width: 4px; }
+        
+        .nav-link.active {
+            color: white !important;
+            background: var(--sky-blue);
+        }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react": "https://esm.sh/react@^19.2.3",
+    "framer-motion": "https://esm.sh/framer-motion@^12.23.26",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
 </head>
+<body class="selection:bg-sky-500 selection:text-white">
 
-<body>
-
-  <div class="container">
-
-    <!-- HERO -->
-    <div class="hero">
-      <h1>Vijay Anand</h1>
-      <p>Assistant Product Manager | Travel Tech | IIT Jodhpur (MBA)</p>
-      <p>
-        <a href="mailto:yourmail@gmail.com">Email</a> · 
-        <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a> · 
-        <a href="https://github.com/iamvijay-anand" target="_blank">GitHub</a>
-      </p>
+    <!-- Background Grid and Blobs -->
+    <div class="fixed inset-0 -z-10 pointer-events-none">
+        <div class="absolute inset-0 opacity-[0.05] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] bg-sky-600/10 blur-[140px] rounded-full"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-600/10 blur-[140px] rounded-full"></div>
     </div>
 
-    <!-- ABOUT -->
-    <div class="section">
-      <h2>About Me</h2>
-      <div class="card">
-        <p>
-          I am an Assistant Product Manager with strong experience in B2B travel technology.
-          I have worked end-to-end on products like airline booking systems, payment collection modules,
-          commission engines, and internal sales tools.
-        </p>
-        <p>
-          MBA from IIT Jodhpur, with hands-on exposure to requirement gathering, PRDs, UI/UX,
-          sprint planning, and cross-functional execution.
-        </p>
-      </div>
-    </div>
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 py-6 transition-all duration-300">
+        <div class="container mx-auto px-6 md:px-12 flex justify-between items-center">
+            <div class="flex items-center gap-3 group cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div class="w-11 h-11 bg-sky-500 rounded-xl flex items-center justify-center shadow-lg shadow-sky-500/40 group-hover:rotate-12 transition-transform">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold tracking-tighter leading-none">V.ANAND<span class="text-sky-500">.PM</span></span>
+                    <span class="text-[9px] font-mono tracking-widest text-slate-500 uppercase font-bold">Product Leader</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-1 glass p-1.5 rounded-full border border-white/5">
+                <a href="#home" class="nav-link px-6 py-2 rounded-full text-sm font-medium text-slate-400 hover:text-white transition-all active">Takeoff</a>
+                <a href="#about" class="nav-link px-6 py-2 rounded-full text-sm font-medium text-slate-400 hover:text-white transition-all">Radar</a>
+                <a href="#products" class="nav-link px-6 py-2 rounded-full text-sm font-medium text-slate-400 hover:text-white transition-all">Logbook</a>
+                <a href="#skills" class="nav-link px-6 py-2 rounded-full text-sm font-medium text-slate-400 hover:text-white transition-all">Cockpit</a>
+                <a href="#contact" class="nav-link px-6 py-2 rounded-full text-sm font-medium text-slate-400 hover:text-white transition-all">Gate</a>
+            </div>
 
-    <!-- EXPERIENCE -->
-    <div class="section">
-      <h2>Experience</h2>
-      <div class="card">
-        <strong>Rezlive.com – Assistant Product Manager</strong>
-        <p>
-          Leading multiple backend and frontend product initiatives including
-          RezAir (Flight module), RezCollect (Payment collection),
-          and Commission/Markup engines.
-        </p>
-      </div>
-    </div>
+            <a href="#contact" class="bg-white text-slate-950 px-7 py-3 rounded-full font-bold text-sm hover:bg-sky-50 transition-all shadow-xl shadow-white/5 active:scale-95">
+                Board Now
+            </a>
+        </div>
+    </nav>
 
-    <!-- PRODUCTS -->
-    <div class="section">
-      <h2>Products Shipped (End-to-End)</h2>
+    <main class="container mx-auto px-6 md:px-12">
+        
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex flex-col items-center justify-center text-center relative pt-20">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-black uppercase tracking-[0.2em] mb-10 animate-pulse">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="mr-1"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4"/><path d="M12 16V8"/></svg>
+                Cleared for Product Takeoff
+            </div>
 
-      <div class="card">
-        <strong>RezAir – Airline Booking Platform</strong>
-        <p>
-          Designed complete backend flow including pricing, supplier integration,
-          booking lifecycle, and audit tracking.
-        </p>
-      </div>
+            <h1 class="text-6xl md:text-9xl font-black mb-8 tracking-tighter leading-[0.85] text-white">
+                Navigating <span class="text-gradient">Workflows.</span><br/>
+                <span class="opacity-95">Engineering Value.</span>
+            </h1>
 
-      <div class="card">
-        <strong>RezCollect – Payment Collection System</strong>
-        <p>
-          Enabled agents to collect payments directly from customers,
-          before or after booking, including limits, risk control, and reporting.
-        </p>
-      </div>
+            <p class="max-w-3xl text-lg md:text-2xl text-slate-400 mb-14 font-light leading-relaxed">
+                Building scalable travel products by simplifying complex business ecosystems. <span class="text-sky-400 font-medium">MBA IIT Jodhpur</span> | <span class="text-sky-400 font-medium">PSPO Certified</span>.
+            </p>
 
-      <div class="card">
-        <strong>Sales Weekly Planner</strong>
-        <p>
-          Internal product used globally by sales teams to track performance,
-          targets, and weekly planning with backend data storage.
-        </p>
-      </div>
-    </div>
+            <div class="flex flex-col sm:flex-row items-center gap-6">
+                <a href="#products" class="group bg-sky-500 hover:bg-sky-600 text-white px-10 py-5 rounded-2xl font-bold text-lg flex items-center gap-3 transition-all shadow-2xl shadow-sky-500/30 -translate-y-0.5 hover:-translate-y-1.5">
+                    View Flight Log
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+                <a href="#contact" class="bg-slate-900 border border-slate-800 hover:border-slate-700 text-white px-10 py-5 rounded-2xl font-bold text-lg transition-all hover:bg-slate-800">
+                    Contact Control Tower
+                </a>
+            </div>
 
-    <!-- SKILLS -->
-    <div class="section">
-      <h2>Skills</h2>
-      <div class="card">
-        Product Management · PRD/BRD · Travel Tech · API Integrations ·
-        Payments · Pricing & Commission Logic · UI/UX · Jira · SQL ·
-        Basic HTML/CSS · AWS Basics
-      </div>
-    </div>
+            <!-- Radar Background -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-20 w-[140%] h-[140%] pointer-events-none opacity-[0.06]">
+                <svg viewBox="0 0 100 100" class="w-full h-full stroke-sky-500 stroke-[0.2] fill-none">
+                    <circle cx="50" cy="50" r="45" />
+                    <circle cx="50" cy="50" r="35" />
+                    <circle cx="50" cy="50" r="25" />
+                    <circle cx="50" cy="50" r="15" />
+                    <line x1="5" y1="50" x2="95" y2="50" />
+                    <line x1="50" y1="5" x2="50" y2="95" />
+                    <line x1="50" y1="50" x2="95" y2="50" class="radar-line stroke-sky-500 stroke-[0.8]" />
+                </svg>
+            </div>
+        </section>
 
-    <!-- FOOTER -->
-    <div class="footer">
-      © 2026 Vijay Anand · Built with GitHub Pages
-    </div>
+        <!-- About Section -->
+        <section id="about" class="py-40">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-2.5 bg-slate-900 border border-slate-800 rounded-xl shadow-inner shadow-sky-500/5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                </div>
+                <h3 class="text-sky-400 font-mono text-xs tracking-[0.3em] uppercase font-bold">Radar Scan</h3>
+            </div>
+            <h2 class="text-5xl md:text-7xl font-black mb-20 text-white">The Professional Profile</h2>
 
-  </div>
+            <div class="grid lg:grid-cols-2 gap-24 items-center">
+                <div class="space-y-10">
+                    <p class="text-3xl leading-snug text-slate-100 font-light">
+                        I bridge the gap between <span class="text-sky-400 font-semibold italic">complex engineering architectures</span> and seamless user experiences for global agents.
+                    </p>
+                    <p class="text-slate-400 leading-relaxed text-xl">
+                        Based in the travel technology domain at <span class="text-white font-semibold">Rezlive.com</span>, I specialize in the end-to-end lifecycle of products that handle high-volume transactions, payment logic, and complex settlement workflows.
+                    </p>
+                    <div class="grid grid-cols-2 gap-8 pt-4">
+                        <div class="bg-slate-900/40 p-8 border border-slate-800 rounded-[2rem] group hover:border-sky-500/50 transition-all hover:shadow-xl hover:shadow-sky-500/5">
+                            <h4 class="text-sky-500 font-black text-4xl mb-2">MBA</h4>
+                            <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 font-bold">IIT Jodhpur</p>
+                        </div>
+                        <div class="bg-slate-900/40 p-8 border border-slate-800 rounded-[2rem] group hover:border-sky-500/50 transition-all hover:shadow-xl hover:shadow-sky-500/5">
+                            <h4 class="text-sky-500 font-black text-4xl mb-2">PSPO</h4>
+                            <p class="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 font-bold">Product Owner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative flex justify-center lg:justify-end">
+                    <div class="w-80 h-80 md:w-[28rem] md:h-[28rem] rounded-full border border-slate-800 p-6 relative group">
+                        <div class="absolute inset-0 border border-sky-500/20 rounded-full animate-[spin_40s_linear_infinite]"></div>
+                        <div class="absolute inset-12 border border-slate-800 rounded-full animate-[spin_25s_linear_infinite_reverse]"></div>
+                        <div class="w-full h-full rounded-full overflow-hidden border-[6px] border-slate-900 grayscale hover:grayscale-0 transition-all duration-1000 shadow-2xl shadow-sky-500/10 group-hover:scale-[1.02]">
+                            <img src="https://picsum.photos/seed/vijayanand/800/800" alt="Vijay Anand" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -top-4 -right-4 bg-sky-500 p-6 rounded-[2rem] animate-bounce shadow-2xl shadow-sky-500/40">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <!-- Products Section -->
+        <section id="products" class="py-40">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-2.5 bg-slate-900 border border-slate-800 rounded-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m4.93 4.93 14.14 14.14"/><path d="M2 12h20"/><path d="m19.07 4.93-14.14 14.14"/></svg>
+                </div>
+                <h3 class="text-sky-400 font-mono text-xs tracking-[0.3em] uppercase font-bold">Flight Records</h3>
+            </div>
+            <h2 class="text-5xl md:text-7xl font-black mb-24 text-white">Delivered Products</h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Sales Weekly Planner -->
+                <div class="group relative flex flex-col bg-slate-900/30 border border-slate-800 rounded-[2.5rem] overflow-hidden hover:border-sky-500/40 transition-all duration-500 hover:shadow-2xl hover:shadow-sky-500/10 boarding-pass-clip">
+                    <div class="p-10 flex-1">
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="p-5 bg-sky-500/10 rounded-2xl text-sky-400 group-hover:bg-sky-500 group-hover:text-white transition-all duration-700 shadow-inner">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                            </div>
+                            <span class="text-[11px] font-mono tracking-widest text-slate-500 uppercase font-bold">MODULE: SALES-01</span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-5 group-hover:text-sky-400 transition-colors">Sales Weekly Planner</h3>
+                        <p class="text-slate-400 leading-relaxed mb-8">A global internal engine for tracking sales performance and data consistency across all company regions.</p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-4 text-slate-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0"><path d="m9 18 6-6-6-6"/></svg>
+                                <span class="font-medium text-sm">Centralized Performance Visibility</span>
+                            </li>
+                            <li class="flex items-start gap-4 text-slate-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0"><path d="m9 18 6-6-6-6"/></svg>
+                                <span class="font-medium text-sm">Automated Regional Accountability</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="px-10 pb-10 flex flex-wrap gap-2.5">
+                        <span class="text-[10px] px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 uppercase tracking-widest border border-slate-700 font-bold">Product Strategy</span>
+                        <span class="text-[10px] px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 uppercase tracking-widest border border-slate-700 font-bold">BI Integration</span>
+                    </div>
+                </div>
+
+                <!-- RezCollect -->
+                <div class="group relative flex flex-col bg-slate-900/30 border border-slate-800 rounded-[2.5rem] overflow-hidden hover:border-sky-500/40 transition-all duration-500 hover:shadow-2xl hover:shadow-sky-500/10 boarding-pass-clip">
+                    <div class="p-10 flex-1">
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="p-5 bg-sky-500/10 rounded-2xl text-sky-400 group-hover:bg-sky-500 group-hover:text-white transition-all duration-700 shadow-inner">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                            </div>
+                            <span class="text-[11px] font-mono tracking-widest text-slate-500 uppercase font-bold">MODULE: FIN-01</span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-5 group-hover:text-sky-400 transition-colors">RezCollect Module</h3>
+                        <p class="text-slate-400 leading-relaxed mb-8">Direct net-based payment collection system allowing agents to process global transactions instantly.</p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-4 text-slate-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0"><path d="m9 18 6-6-6-6"/></svg>
+                                <span class="font-medium text-sm">Real-time Booking Collections</span>
+                            </li>
+                            <li class="flex items-start gap-4 text-slate-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0"><path d="m9 18 6-6-6-6"/></svg>
+                                <span class="font-medium text-sm">Net-Pricing Logic Integration</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="px-10 pb-10 flex flex-wrap gap-2.5">
+                        <span class="text-[10px] px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 uppercase tracking-widest border border-slate-700 font-bold">Payments</span>
+                        <span class="text-[10px] px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 uppercase tracking-widest border border-slate-700 font-bold">Backend Logic</span>
+                    </div>
+                </div>
+
+                <!-- RezCommission -->
+                <div class="group relative flex flex-col bg-slate-900/30 border border-slate-800 rounded-[2.5rem] overflow-hidden hover:border-sky-500/40 transition-all duration-500 hover:shadow-2xl hover:shadow-sky-500/10 boarding-pass-clip">
+                    <div class="p-10 flex-1">
+                        <div class="flex justify-between items-start mb-8">
+                            <div class="p-5 bg-sky-500/10 rounded-2xl text-sky-400 group-hover:bg-sky-500 group-hover:text-white transition-all duration-700 shadow-inner">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18.06"/><path d="M7 10h2v2H7z"/><path d="M14 14h2v2h-2z"/></svg>
+                            </div>
+                            <span class="text-[11px] font-mono tracking-widest text-slate-500 uppercase font-bold">MODULE: FIN-02</span>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-5 group-hover:text-sky-400 transition-colors">RezCommission</h3>
+                        <p class="text-slate-400 leading-relaxed mb-8">Post-service settlement system for gross-based commission reconciliation and auditability.</p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-4 text-slate-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0"><path d="m9 18 6-6-6-6"/></svg>
+                                <span class="font-medium text-sm">Settlement Accuracy Engine</span>
+                            </li>
+                            <li class="flex items-start gap-4 text-slate-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="mt-1 shrink-0"><path d="m9 18 6-6-6-6"/></svg>
+                                <span class="font-medium text-sm">Complex Reconciliation Flows</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="px-10 pb-10 flex flex-wrap gap-2.5">
+                        <span class="text-[10px] px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 uppercase tracking-widest border border-slate-700 font-bold">Auditability</span>
+                        <span class="text-[10px] px-3 py-1.5 rounded-lg bg-slate-800 text-slate-400 uppercase tracking-widest border border-slate-700 font-bold">Settlements</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Cockpit Section -->
+        <section id="skills" class="py-40">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-2.5 bg-slate-900 border border-slate-800 rounded-xl">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M7 18.66h.01"/><path d="M17 18.66h.01"/><path d="M10.5 14.5h.01"/><path d="M13.5 14.5h.01"/><path d="M4 14h.01"/><path d="M20 14h.01"/><path d="M10.5 10.5h.01"/><path d="M13.5 10.5h.01"/><path d="M7 6.34h.01"/><path d="M17 6.34h.01"/><path d="M12 5h.01"/></svg>
+                </div>
+                <h3 class="text-sky-400 font-mono text-xs tracking-[0.3em] uppercase font-bold">Tech Cockpit</h3>
+            </div>
+            <h2 class="text-5xl md:text-7xl font-black mb-24 text-white">Capabilities & Tools</h2>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product & Delivery -->
+                <div class="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] hover:border-sky-500/30 transition-all group relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-sky-500/5 blur-[50px] group-hover:bg-sky-500/10 transition-colors"></div>
+                    <div class="w-14 h-14 bg-sky-500/10 rounded-2xl flex items-center justify-center text-sky-400 mb-8 group-hover:scale-110 transition-transform shadow-inner">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-8 text-white">Product & Delivery</h4>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">PLM</span>
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">Backlog</span>
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">Planning</span>
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">Trade-offs</span>
+                    </div>
+                </div>
+
+                <!-- Agile Methods -->
+                <div class="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] hover:border-sky-500/30 transition-all group relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-sky-500/5 blur-[50px] group-hover:bg-sky-500/10 transition-colors"></div>
+                    <div class="w-14 h-14 bg-sky-500/10 rounded-2xl flex items-center justify-center text-sky-400 mb-8 group-hover:scale-110 transition-transform shadow-inner">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-5-4-5-4-3 2.4-5 4c-2 1.5-3 3.5-3 5.5a7 7 0 0 0 7 7Z"/></svg>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-8 text-white">Agile & Scrum</h4>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">Scrum</span>
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">Stories</span>
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">Grooming</span>
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">PSPO</span>
+                    </div>
+                </div>
+
+                <!-- Product Tools -->
+                <div class="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] hover:border-sky-500/30 transition-all group relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-sky-500/5 blur-[50px] group-hover:bg-sky-500/10 transition-colors"></div>
+                    <div class="w-14 h-14 bg-sky-500/10 rounded-2xl flex items-center justify-center text-sky-400 mb-8 group-hover:scale-110 transition-transform shadow-inner">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M2 12h2"/><path d="m4.93 19.07 1.41-1.41"/><path d="M12 20v2"/><path d="m17.66 17.66 1.41 1.41"/><path d="M20 12h2"/><path d="m17.66 6.34 1.41-1.41"/></svg>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-8 text-white">Tech Toolkit</h4>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">Jira</span>
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">Figma</span>
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">Postman</span>
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">BI</span>
+                    </div>
+                </div>
+
+                <!-- Domain -->
+                <div class="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] hover:border-sky-500/30 transition-all group relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-sky-500/5 blur-[50px] group-hover:bg-sky-500/10 transition-colors"></div>
+                    <div class="w-14 h-14 bg-sky-500/10 rounded-2xl flex items-center justify-center text-sky-400 mb-8 group-hover:scale-110 transition-transform shadow-inner">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-8 text-white">Domain Focus</h4>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">Airline</span>
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">Aviation</span>
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">Payments</span>
+                        <span class="px-4 py-2 bg-slate-800/60 border border-slate-700 rounded-xl text-[11px] font-bold text-slate-300 uppercase tracking-widest">Travel</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Gate Section -->
+        <section id="contact" class="py-40">
+            <div class="bg-gradient-to-br from-sky-900/30 to-indigo-900/30 border border-slate-800 rounded-[3rem] md:rounded-[5rem] p-10 md:p-20 relative overflow-hidden">
+                <!-- Visual Accents -->
+                <div class="absolute -bottom-20 -right-20 opacity-10 -z-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-20 relative z-10 items-center">
+                    <div>
+                        <h2 class="text-6xl font-black mb-10 text-white leading-none">Open for<br/>Boarding</h2>
+                        <p class="text-slate-400 text-xl mb-14 max-w-md leading-relaxed">Open to Product Manager, Product Owner, and Product Specialist roles in global travel, aviation, and fintech sectors.</p>
+                        
+                        <div class="space-y-8">
+                            <a href="mailto:vjynand@gmail.com" class="flex items-center gap-6 text-slate-200 hover:text-sky-400 transition-all group">
+                                <div class="w-16 h-16 bg-slate-900/80 border border-slate-700 rounded-[1.5rem] flex items-center justify-center group-hover:bg-sky-500/10 group-hover:border-sky-500/30 transition-all">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                </div>
+                                <span class="text-xl font-semibold">vjynand@gmail.com</span>
+                            </a>
+                            <a href="tel:+917004820143" class="flex items-center gap-6 text-slate-200 hover:text-sky-400 transition-all group">
+                                <div class="w-16 h-16 bg-slate-900/80 border border-slate-700 rounded-[1.5rem] flex items-center justify-center group-hover:bg-sky-500/10 group-hover:border-sky-500/30 transition-all">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                </div>
+                                <span class="text-xl font-semibold">+91-7004820143</span>
+                            </a>
+                            <a href="https://linkedin.com/in/vijay-anand-iitj" target="_blank" class="flex items-center gap-6 text-slate-200 hover:text-sky-400 transition-all group">
+                                <div class="w-16 h-16 bg-slate-900/80 border border-slate-700 rounded-[1.5rem] flex items-center justify-center group-hover:bg-sky-500/10 group-hover:border-sky-500/30 transition-all">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                                </div>
+                                <span class="text-xl font-semibold">Vijay Anand @ LinkedIn</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- AI Assistant Co-Pilot -->
+                    <div class="flex flex-col h-[550px] bg-slate-950/90 backdrop-blur-2xl border border-white/10 rounded-[3rem] shadow-2xl overflow-hidden ring-1 ring-white/5">
+                        <div class="p-6 border-b border-white/5 bg-white/5 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse shadow-[0_0_12px_rgba(34,197,94,0.6)]"></div>
+                                <span class="font-black text-sm uppercase tracking-widest text-white">Product Co-Pilot</span>
+                            </div>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="animate-pulse"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                        </div>
+                        
+                        <div id="chat-container" class="flex-1 overflow-y-auto p-8 space-y-6 scroll-smooth">
+                            <!-- Initial Greeting -->
+                            <div class="flex justify-start">
+                                <div class="max-w-[85%] px-6 py-4 rounded-[1.5rem] rounded-bl-none bg-slate-800/80 border border-slate-700/50 text-slate-200 text-sm leading-relaxed shadow-lg">
+                                    Ready for departure. I'm Vijay's digital co-pilot. Want to know about his products at Rezlive.com, his MBA at IIT Jodhpur, or his aviation domain expertise?
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 bg-white/5 border-t border-white/5">
+                            <div class="relative flex gap-3">
+                                <input type="text" id="chat-input" placeholder="Ask about Vijay's experience..." class="flex-1 bg-slate-900 border border-slate-700 rounded-2xl px-6 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/50 transition-all text-white placeholder:text-slate-600">
+                                <button id="chat-send" class="p-4 bg-sky-500 hover:bg-sky-600 text-white rounded-2xl transition-all active:scale-90 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polyline points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-20 border-t border-slate-900 text-center">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-sky-500 animate-plane"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                <span class="font-black text-white tracking-[0.2em] text-sm uppercase">Vijay Anand</span>
+            </div>
+            <p class="text-slate-500 text-sm font-medium mb-2">&copy; 2024 Product Leadership Portfolio. Engineered with Precision.</p>
+            <p class="text-slate-600 text-[10px] uppercase tracking-widest font-bold">Cleared for Career Takeoff</p>
+        </div>
+    </footer>
+
+    <script type="module" src="/index.tsx"></script>
 </body>
 </html>
+
